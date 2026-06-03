@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Río Verde | Tu descanso en medio de la naturaleza</title>
+    
+    <!-- SEO y Open Graph -->
+    <meta name="description" content="Reserva tu estancia en el Hotel Río Verde. Tu descanso en medio de la naturaleza con habitaciones de lujo, piscina, restaurante y la mejor atención.">
+    <meta property="og:title" content="Hotel Río Verde | Tarjeta Digital Premium">
+    <meta property="og:description" content="Descubre el confort en la naturaleza. Reserva ahora.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://i.postimg.cc/N0jCNWfw/FB-IMG-1780254404869.jpg">
+    <meta name="theme-color" content="#0a1f10">
+    
+    <!-- PWA Ready Info -->
+    <link rel="apple-touch-icon" href="https://i.postimg.cc/N0jCNWfw/FB-IMG-1780254404869.jpg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Fuentes: Poppins y Playfair Display para toque lujoso -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Íconos (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Librería QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#051209',     // Fondo principal
+                            darker: '#020804',
+                            emerald: '#50C878',  // Verde Esmeralda principal
+                            forest: '#1E4D2E',   // Verde oscuro
+                            gold: '#FFD700',     // Amarillo Dorado
+                            light: '#E8F5E9'     // Blanco verdoso
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'neon-green': '0 0 15px rgba(80, 200, 120, 0.4), 0 0 30px rgba(80, 200, 120, 0.2)',
+                        'neon-gold': '0 0 15px rgba(255, 215, 0, 0.4), 0 0 30px rgba(255, 215, 0, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos Personalizados - Glassmorphism & Animaciones */
+        :root {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #051209; /* brand.dark */
+            color: #ffffff;
+            overflow-x: hidden;
+            /* Se reduce la opacidad del gradiente de 0.5/0.85 a 0.2/0.6 para aclarar el fondo */
+            background-image: linear-gradient(to bottom, rgba(5,18,9,0.2), rgba(5,18,9,0.6)), url('https://i.postimg.cc/N0jCNWfw/FB-IMG-1780254404869.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism Classes */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.15); /* Borde dorado sutil */
+        }
+
+        /* Animaciones en Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #50C878, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #051209;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(80, 200, 120, 0.3);
+            border-radius: 50%;
+            border-top-color: #FFD700;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #051209; }
+        ::-webkit-scrollbar-thumb { background: #1E4D2E; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #50C878; }
+
+        /* Gallery Zoom/Hover */
+        .gallery-img-container {
+            overflow: hidden;
+            border-radius: 0.75rem;
+            cursor: pointer;
+        }
+        .gallery-img-container img {
+            transition: transform 0.5s ease;
+        }
+        .gallery-img-container:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Lightbox */
+        #lightbox {
+            display: none;
+            backdrop-filter: blur(15px);
+        }
+        #lightbox.active {
+            display: flex;
+        }
+
+        /* Toast */
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Efecto 3D (Inclinación del Dispositivo) */
+        :root {
+            --tilt-x: 0deg;
+            --tilt-y: 0deg;
+        }
+        .hero-content-3d {
+            transform: perspective(1000px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+            transform-style: preserve-3d;
+            transition: transform 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+        /* Capas de profundidad para cada elemento */
+        .hero-content-3d img { transform: translateZ(60px); }
+        .hero-content-3d h1 { transform: translateZ(40px); }
+        .hero-content-3d p { transform: translateZ(20px); }
+        .hero-content-3d > div { transform: translateZ(35px); }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-emerald selection:text-white">
+
+    <!-- Preloader -->
+    <div id="loader">
+        <div class="flex flex-col items-center">
+            <div class="spinner mb-4"></div>
+            <h2 class="font-serif text-brand-gold text-xl tracking-widest uppercase glow-text">Río Verde</h2>
+        </div>
+    </div>
+
+    <!-- Header / Hero Section con Parallax -->
+    <header class="relative min-h-[40vh] w-full flex flex-col justify-center items-center text-center overflow-hidden px-4 pt-12 pb-6">
+        <div class="z-10 reveal active">
+            <!-- Contenedor 3D Dinámico -->
+            <div class="hero-content-3d w-full flex flex-col items-center">
+                <!-- Logo Oficial -->
+                <img id="el_logo1" src="https://i.postimg.cc/BbsWbjpv/file-000000006e00720e952f7e5e376737d2.png" alt="Logo Hotel Río Verde" class="w-48 md:w-56 mx-auto mb-6 drop-shadow-[0_0_20px_rgba(80,200,120,0.4)] transition transform hover:scale-105 duration-500">
+                
+                <h1 id="el_hotel_name1" class="text-5xl md:text-7xl font-serif font-bold text-white mb-2 drop-shadow-lg">
+                    Hotel <span class="text-gradient">Río Verde</span>
+                </h1>
+                <p id="el_slogan" class="text-xl md:text-2xl font-light text-brand-light/90 italic drop-shadow-md max-w-2xl mx-auto mt-4">
+                    "Tu descanso en medio de la naturaleza"
+                </p>
+                
+                <div class="mt-8 mb-12 flex flex-wrap justify-center gap-4">
+                    <button onclick="openReservaModal()" class="px-8 py-3 rounded-full bg-gradient-to-r from-brand-emerald to-brand-forest text-white font-semibold shadow-neon-green hover:shadow-neon-gold hover:from-brand-gold hover:to-yellow-600 transition-all duration-300 transform hover:-translate-y-1">
+                        Reservar Ahora <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container mx-auto px-4 md:px-6 pt-0 pb-12 max-w-7xl">
+
+        <!-- Botones de Acción Rápida (Estables y Centrados) -->
+        <div class="flex justify-center w-full -mt-6 mb-12 relative z-30">
+            <div class="glass-strong rounded-full p-3 flex gap-4 shadow-neon-green bg-brand-darker/80 border border-brand-emerald/40 backdrop-blur-lg">
+                <a href="tel:+12233022161" class="link-tel w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-forest transition" title="Llamar">
+                    <i class="fa-solid fa-phone text-2xl"></i>
+                </a>
+                <a href="https://wa.me/12233022161" target="_blank" class="link-wa w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-green-400 hover:bg-green-600 hover:text-white transition hover:shadow-neon-green" title="WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-3xl"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Sección Botón Servicios -->
+        <section id="servicios" class="pt-0 pb-12 reveal flex flex-col items-center justify-center">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-serif text-brand-gold mb-2">Nuestros Servicios</h2>
+                <p class="text-brand-light/60 text-sm md:text-base">Experiencias pensadas para tu máxima comodidad</p>
+            </div>
+            
+            <button onclick="openServiciosModal()" class="group relative overflow-hidden rounded-3xl p-1 transition-all duration-300 hover:scale-105 hover:shadow-neon-green">
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-emerald to-brand-forest opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                <div class="relative bg-brand-darker px-10 py-6 rounded-[1.3rem] flex items-center gap-4">
+                    <i class="fa-solid fa-bell-concierge text-4xl text-brand-emerald group-hover:text-brand-gold transition-colors"></i>
+                    <span class="text-2xl font-serif text-white">Ver Servicios</span>
+                </div>
+            </button>
+        </section>
+
+        <!-- Sección Botón Galería -->
+        <section id="galeria" class="py-16 reveal flex flex-col items-center justify-center">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-serif text-brand-gold mb-2">Galería Río Verde</h2>
+                <p class="text-brand-light/60">Descubre cada rincón de nuestro paraíso</p>
+            </div>
+            
+            <button onclick="openGaleriaModal()" class="group relative overflow-hidden rounded-3xl p-1 transition-all duration-300 hover:scale-105 hover:shadow-neon-gold">
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-emerald to-brand-gold opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                <div class="relative bg-brand-darker px-10 py-6 rounded-[1.3rem] flex items-center gap-4">
+                    <i class="fa-solid fa-images text-4xl text-brand-emerald group-hover:text-brand-gold transition-colors"></i>
+                    <span class="text-2xl font-serif text-white">Abrir Galería</span>
+                </div>
+            </button>
+        </section>
+
+        <!-- Ubicación y Mapa -->
+        <section id="ubicacion" class="py-16 reveal">
+            <div class="glass p-6 md:p-8 rounded-3xl flex flex-col md:flex-row gap-8 items-center">
+                <div class="w-full md:w-1/3 text-center md:text-left">
+                    <h2 class="text-3xl font-serif text-brand-gold mb-4">Nuestra Ubicación</h2>
+                    <p class="text-brand-light/80 mb-2"><i class="fa-solid fa-map-pin text-brand-emerald mr-2"></i> Calle Principal, Zona Hotelera</p>
+                    <p class="text-brand-light/60 text-sm mb-6">A solo 5 minutos del centro, rodeado de un entorno natural inigualable.</p>
+                    
+                    <a href="https://maps.google.com/?q=HOTEL_RIO_VERDE" target="_blank" class="inline-flex items-center px-6 py-3 rounded-full bg-white/10 hover:bg-brand-emerald text-white border border-brand-emerald/50 hover:border-brand-emerald transition-all duration-300">
+                        <i class="fa-solid fa-location-arrow mr-2"></i> Cómo llegar
+                    </a>
+                </div>
+                <div class="w-full md:w-2/3 h-64 md:h-80 rounded-2xl overflow-hidden border border-white/10">
+                    <!-- Mapa Embebido de ejemplo (Centrado genérico en Colombia/Bosque) -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127244.60634674646!2d-74.1508218167385!3d4.664426555191264!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9bfd2da6cb29%3A0x239d635520a33914!2sBogot%C3%A1%2C%20Colombia!5e0!3m2!1ses!2sco!4v1699999999999!5m2!1ses!2sco" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(80%) contrast(90%);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extras Premium: QR, Share, Guardar Contacto -->
+        <section class="py-12 reveal mb-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Tarjeta Interactiva / QR -->
+                <div class="glass flex flex-col items-center justify-center p-8 rounded-3xl text-center">
+                    <h3 class="text-xl font-serif text-white mb-4">Tu Tarjeta Digital</h3>
+                    <div id="qrcode" class="p-3 bg-white rounded-xl mb-4 shadow-neon-green"></div>
+                    <p class="text-xs text-brand-light/50 mb-4">Escanea para compartir o abrir en otro dispositivo</p>
+                    <button onclick="downloadQR()" class="text-sm font-semibold text-brand-emerald hover:text-brand-gold transition border-b border-dashed border-brand-emerald hover:border-brand-gold pb-1">
+                        <i class="fa-solid fa-download mr-1"></i> Descargar QR
+                    </button>
+                </div>
+
+                <!-- Botones de Acción Extra -->
+                <div class="glass flex flex-col justify-center gap-4 p-8 rounded-3xl">
+                    <h3 class="text-xl font-serif text-white mb-2 text-center md:text-left">Opciones Premium</h3>
+                    
+                    <button onclick="saveContact()" class="w-full flex items-center justify-between px-6 py-4 rounded-xl bg-white/5 hover:bg-brand-emerald/20 border border-white/10 hover:border-brand-emerald/50 transition group">
+                        <span class="font-medium text-brand-light group-hover:text-white">Guardar en Contactos</span>
+                        <i class="fa-solid fa-address-card text-brand-emerald group-hover:text-brand-gold text-xl transition"></i>
+                    </button>
+
+                    <button onclick="shareCard()" class="w-full flex items-center justify-between px-6 py-4 rounded-xl bg-white/5 hover:bg-brand-emerald/20 border border-white/10 hover:border-brand-emerald/50 transition group">
+                        <span class="font-medium text-brand-light group-hover:text-white">Compartir Tarjeta</span>
+                        <i class="fa-solid fa-share-nodes text-brand-emerald group-hover:text-brand-gold text-xl transition"></i>
+                    </button>
+
+                    <button onclick="copyLink()" class="w-full flex items-center justify-between px-6 py-4 rounded-xl bg-white/5 hover:bg-brand-emerald/20 border border-white/10 hover:border-brand-emerald/50 transition group">
+                        <span class="font-medium text-brand-light group-hover:text-white" id="copyText">Copiar Enlace</span>
+                        <i class="fa-solid fa-link text-brand-emerald group-hover:text-brand-gold text-xl transition"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/20 backdrop-blur-md border-t border-white/10 py-8 text-center px-4 relative z-10">
+        <div class="mb-4 flex justify-center items-center gap-3">
+            <img id="el_logo2" src="https://i.postimg.cc/mzdp620x/file-000000006e00720e952f7e5e376737d2.png" alt="Logo Hotel Río Verde" class="w-10 drop-shadow-[0_0_8px_rgba(80,200,120,0.4)]">
+            <span id="el_hotel_name2" class="font-serif font-bold text-xl tracking-wider text-brand-gold">Hotel Río Verde</span>
+        </div>
+        <p class="text-brand-light/50 text-xs">© 2026 Hotel Río Verde. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Floating Buttons Desktop (Lado derecho) -->
+    <div class="fixed top-1/2 right-4 -translate-y-1/2 flex-col gap-3 z-40 hidden md:flex">
+        <a href="https://wa.me/12233022161" target="_blank" class="link-wa w-12 h-12 rounded-full glass bg-green-500/20 flex items-center justify-center text-green-400 hover:bg-green-500 hover:text-white hover:shadow-neon-green transition transform hover:scale-110" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+        </a>
+        <a href="tel:+12233022161" class="link-tel w-12 h-12 rounded-full glass bg-white/10 flex items-center justify-center text-white hover:bg-brand-emerald hover:shadow-neon-green transition transform hover:scale-110" title="Llamar">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <button onclick="window.scrollTo(0,0)" id="backToTop" class="w-12 h-12 rounded-full glass bg-white/10 items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-black transition transform hover:scale-110 opacity-0 hidden">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- Botón Flotante Panel de Control (Esquina inferior izquierda) -->
+    <button onclick="openAuthModal()" class="fixed bottom-4 left-4 z-40 bg-black/60 hover:bg-brand-emerald text-brand-light/50 hover:text-white p-3 rounded-full backdrop-blur-md border border-white/10 transition-all shadow-lg" title="Panel de Control">
+        <i class="fa-solid fa-gear"></i>
+    </button>
+
+    <!-- Lightbox Modal (Zoom Individual) -->
+    <div id="lightbox" class="fixed inset-0 z-[70] bg-black/90 hidden justify-center items-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="absolute top-6 right-6 text-white text-3xl cursor-pointer hover:text-brand-gold transition" onclick="closeLightbox()">&times;</div>
+        <img id="lightbox-img" src="" alt="Zoom" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl shadow-black border border-white/10 scale-95 transition-transform duration-300">
+        <p id="lightbox-caption" class="absolute bottom-10 text-white font-serif text-xl bg-black/50 px-6 py-2 rounded-full backdrop-blur-md border border-white/10"></p>
+    </div>
+
+    <!-- Modal de Servicios -->
+    <div id="serviciosModal" class="fixed inset-0 z-[60] bg-black/90 hidden justify-center items-start md:items-center p-4 opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div id="serviciosModalContent" class="relative w-full max-w-4xl my-8 mx-auto glass-strong p-6 md:p-10 rounded-3xl shadow-xl border-t border-brand-emerald/30 scale-95 transition-transform duration-300">
+            <button type="button" onclick="closeServiciosModal()" class="absolute top-4 right-4 md:top-6 md:right-6 text-brand-light/60 hover:text-brand-gold text-2xl md:text-3xl transition z-20">
+                <i class="fa-solid fa-times"></i>
+            </button>
+
+            <div class="text-center mb-10 relative z-10">
+                <h2 class="text-3xl md:text-4xl font-serif text-brand-gold mb-2">Servicios Premium</h2>
+                <p class="text-brand-light/60">Todo lo que necesitas para una estadía perfecta</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 relative z-10">
+                <div class="flex flex-col items-center text-center group">
+                    <i class="fa-solid fa-wifi text-3xl text-brand-emerald mb-3 group-hover:scale-110 transition"></i>
+                    <span class="text-sm text-brand-light font-medium">WiFi Alta Velocidad</span>
+                </div>
+                <div class="flex flex-col items-center text-center group">
+                    <i class="fa-solid fa-tv text-3xl text-brand-emerald mb-3 group-hover:scale-110 transition"></i>
+                    <span class="text-sm text-brand-light font-medium">Televisión Smart</span>
+                </div>
+                <div class="flex flex-col items-center text-center group">
+                    <i class="fa-solid fa-snowflake text-3xl text-brand-emerald mb-3 group-hover:scale-110 transition"></i>
+                    <span class="text-sm text-brand-light font-medium">Aire Acondicionado</span>
+                </div>
+                <div class="flex flex-col items-center text-center group">
+                    <i class="fa-solid fa-utensils text-3xl text-brand-gold mb-3 group-hover:scale-110 transition"></i>
+                    <span class="text-sm text-brand-light font-medium">Restaurante Gourmet</span>
+                </div>
+                <div class="flex flex-col items-center text-center group">
+                    <i class="fa-solid fa-car text-3xl text-brand-emerald mb-3 group-hover:scale-110 transition"></i>
+                    <span class="text-sm text-brand-light font-medium">Parqueadero Privado</span>
+                </div>
+                <div class="flex flex-col items-center text-center group">
+                    <i class="fa-solid fa-water text-3xl text-brand-gold mb-3 group-hover:scale-110 transition"></i>
+                    <span class="text-sm text-brand-light font-medium">Piscina Climatizada</span>
+                </div>
+                <div class="flex flex-col items-center text-center group">
+                    <i class="fa-solid fa-bell-concierge text-3xl text-brand-emerald mb-3 group-hover:scale-110 transition"></i>
+                    <span class="text-sm text-brand-light font-medium">Recepción 24 Hrs</span>
+                </div>
+                <div class="flex flex-col items-center text-center group">
+                    <i class="fa-solid fa-hot-tub-person text-3xl text-brand-emerald mb-3 group-hover:scale-110 transition"></i>
+                    <span class="text-sm text-brand-light font-medium">Agua Caliente</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Galería (Cuadrícula Completa) -->
+    <div id="galeriaModal" class="fixed inset-0 z-[60] bg-black/90 hidden justify-center items-start p-4 opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div id="galeriaModalContent" class="relative w-full max-w-6xl my-8 mx-auto glass-strong p-6 md:p-10 rounded-3xl shadow-xl border-t border-brand-emerald/30 scale-95 transition-transform duration-300">
+            <button type="button" onclick="closeGaleriaModal()" class="absolute top-4 right-4 md:top-6 md:right-6 text-brand-light/60 hover:text-brand-gold text-2xl md:text-3xl transition z-20">
+                <i class="fa-solid fa-times"></i>
+            </button>
+
+            <div class="text-center mb-10 relative z-10">
+                <h2 class="text-3xl md:text-4xl font-serif text-brand-gold mb-2">Nuestras Instalaciones</h2>
+                <p class="text-brand-light/60">Haz clic en cualquier imagen para ampliarla</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80', 'Fachada y Piscina')">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80" alt="Hotel" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80', 'Suite Principal')">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80" alt="Habitación" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=800&q=80', 'Desayuno Buffet')">
+                    <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=400&q=80" alt="Restaurante" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1610641818989-c2051b5e2cfd?auto=format&fit=crop&w=800&q=80', 'Zonas Verdes')">
+                    <img src="https://images.unsplash.com/photo-1610641818989-c2051b5e2cfd?auto=format&fit=crop&w=400&q=80" alt="Naturaleza" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+                
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80', 'Habitación Doble')">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=80" alt="Doble" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=800&q=80', 'Baño de Lujo')">
+                    <img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=400&q=80" alt="Baño" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80', 'Gimnasio y Spa')">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=400&q=80" alt="Spa" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1551882547-ff40c0d5bf8f?auto=format&fit=crop&w=800&q=80', 'Restaurante Nocturno')">
+                    <img src="https://images.unsplash.com/photo-1551882547-ff40c0d5bf8f?auto=format&fit=crop&w=400&q=80" alt="Restaurante" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4?auto=format&fit=crop&w=800&q=80', 'Zona de Hamacas')">
+                    <img src="https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4?auto=format&fit=crop&w=400&q=80" alt="Relax" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80', 'Habitación Familiar')">
+                    <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=400&q=80" alt="Familiar" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1522798514-97ceb8c4f1c8?auto=format&fit=crop&w=800&q=80', 'Recepción 24 Horas')">
+                    <img src="https://images.unsplash.com/photo-1522798514-97ceb8c4f1c8?auto=format&fit=crop&w=400&q=80" alt="Recepcion" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+                <div class="gallery-img-container aspect-square relative" onclick="openLightbox('https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=800&q=80', 'Detalles Premium')">
+                    <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=400&q=80" alt="Detalle" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 flex items-center justify-center transition duration-300"><i class="fa-solid fa-magnifying-glass-plus text-3xl text-white"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Autenticación (Código 1234) -->
+    <div id="authModal" class="fixed inset-0 z-[80] bg-black/90 hidden justify-center items-center p-4 opacity-0 transition-opacity duration-300">
+        <div id="authModalContent" class="glass-strong p-8 rounded-3xl text-center max-w-sm w-full scale-95 transition-transform duration-300 relative border-t border-brand-gold/30">
+            <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 text-brand-light/60 hover:text-brand-gold text-xl transition">
+                <i class="fa-solid fa-times"></i>
+            </button>
+            <i class="fa-solid fa-lock text-4xl text-brand-gold mb-4"></i>
+            <h3 class="text-xl font-serif text-white mb-4">Acceso Administrativo</h3>
+            <p class="text-xs text-brand-light/60 mb-6">Ingresa el código de seguridad para modificar la tarjeta.</p>
+            <input type="password" id="adminPin" placeholder="****" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-center text-white focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald mb-4 tracking-[0.5em] text-2xl font-bold">
+            <button onclick="verifyPin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-emerald to-brand-forest text-white font-bold hover:shadow-neon-green transition">Ingresar al Panel</button>
+        </div>
+    </div>
+
+    <!-- Modal Panel de Control (Configuración General) -->
+    <div id="adminModal" class="fixed inset-0 z-[80] bg-black/90 hidden justify-center items-start md:items-center p-4 opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div id="adminModalContent" class="relative w-full max-w-2xl my-8 mx-auto glass-strong p-6 md:p-8 rounded-3xl shadow-xl border-t border-brand-emerald/30 scale-95 transition-transform duration-300">
+            <button type="button" onclick="closeAdminModal()" class="absolute top-4 right-4 text-brand-light/60 hover:text-brand-gold text-2xl transition z-20">
+                <i class="fa-solid fa-times"></i>
+            </button>
+            <h2 class="text-2xl md:text-3xl font-serif text-brand-gold mb-6 text-center"><i class="fa-solid fa-sliders mr-2"></i> Panel de Control</h2>
+            
+            <form id="adminForm" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-sm text-brand-light/80 mb-1 ml-1">Nombre del Hotel (Sufijo)</label>
+                    <input type="text" id="cfg_nombre" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-emerald" placeholder="Ej. Río Verde">
+                </div>
+                <div>
+                    <label class="block text-sm text-brand-light/80 mb-1 ml-1">Eslogan</label>
+                    <input type="text" id="cfg_eslogan" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-emerald">
+                </div>
+                <div>
+                    <label class="block text-sm text-brand-light/80 mb-1 ml-1">Número de WhatsApp (Sin '+')</label>
+                    <input type="text" id="cfg_whatsapp" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-emerald" placeholder="12233022161">
+                </div>
+                <div>
+                    <label class="block text-sm text-brand-light/80 mb-1 ml-1">URL del Logo (Imagen)</label>
+                    <input type="text" id="cfg_logo" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-emerald">
+                </div>
+                <div>
+                    <label class="block text-sm text-brand-light/80 mb-1 ml-1">URL de la Foto Principal (Fondo)</label>
+                    <input type="text" id="cfg_hero" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-emerald">
+                </div>
+                <div class="pt-4 flex flex-col md:flex-row gap-4">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-brand-emerald to-brand-forest text-white font-bold hover:shadow-neon-green transition">Guardar y Aplicar</button>
+                    <button type="button" onclick="resetConfig()" class="py-3 px-6 rounded-xl border border-red-500/50 text-red-400 font-bold hover:bg-red-500/20 transition">Restaurar Original</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Reservas -->
+    <div id="reservaModal" class="fixed inset-0 z-[60] bg-black/90 hidden justify-center items-start md:items-center p-4 opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div id="reservaModalContent" class="relative w-full max-w-4xl my-8 mx-auto glass-strong p-6 md:p-10 rounded-3xl shadow-xl border-t border-brand-emerald/30 scale-95 transition-transform duration-300">
+            
+            <button type="button" onclick="closeReservaModal()" class="absolute top-4 right-4 md:top-6 md:right-6 text-brand-light/60 hover:text-brand-gold text-2xl md:text-3xl transition z-20">
+                <i class="fa-solid fa-times"></i>
+            </button>
+
+            <div class="text-center mb-8 relative z-10">
+                <h2 class="text-3xl md:text-4xl font-serif text-brand-gold mb-2">Reserva tu Habitación</h2>
+                <p class="text-brand-light/60">Verifica disponibilidad al instante</p>
+            </div>
+
+            <!-- Panel de Disponibilidad Rápida -->
+            <div class="mb-8 grid grid-cols-2 md:grid-cols-4 gap-4" id="availability-panel">
+                <!-- Se llena con JS -->
+            </div>
+
+            <form id="reservaForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Nombre -->
+                    <div>
+                        <label class="block text-sm text-brand-light/80 mb-2 ml-1">Nombre Completo</label>
+                        <input type="text" id="r_nombre" required class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition placeholder-gray-500" placeholder="Ej. Juan Pérez">
+                    </div>
+                    <!-- Teléfono -->
+                    <div>
+                        <label class="block text-sm text-brand-light/80 mb-2 ml-1">Teléfono / WhatsApp</label>
+                        <input type="tel" id="r_telefono" required class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition placeholder-gray-500" placeholder="+1...">
+                    </div>
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-sm text-brand-light/80 mb-2 ml-1">Correo Electrónico</label>
+                        <input type="email" id="r_email" required class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition placeholder-gray-500" placeholder="correo@ejemplo.com">
+                    </div>
+                    <!-- Huéspedes -->
+                    <div>
+                        <label class="block text-sm text-brand-light/80 mb-2 ml-1">N° de Huéspedes</label>
+                        <select id="r_huespedes" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition appearance-none">
+                            <option value="1">1 Persona</option>
+                            <option value="2" selected>2 Personas</option>
+                            <option value="3">3 Personas</option>
+                            <option value="4">4 Personas o más</option>
+                        </select>
+                    </div>
+                    <!-- Check In -->
+                    <div>
+                        <label class="block text-sm text-brand-light/80 mb-2 ml-1">Fecha de Ingreso</label>
+                        <input type="date" id="r_checkin" required class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition" style="color-scheme: dark;">
+                    </div>
+                    <!-- Check Out -->
+                    <div>
+                        <label class="block text-sm text-brand-light/80 mb-2 ml-1">Fecha de Salida</label>
+                        <input type="date" id="r_checkout" required class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald transition" style="color-scheme: dark;">
+                    </div>
+                </div>
+
+                <!-- Tipo Habitación -->
+                <div class="mt-6">
+                    <label class="block text-sm text-brand-light/80 mb-3 ml-1">Selecciona el Tipo de Habitación</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="tipo_hab" value="sencilla" class="peer sr-only" required>
+                            <div class="p-4 rounded-xl border border-white/10 bg-black/30 peer-checked:border-brand-emerald peer-checked:bg-brand-forest/40 hover:bg-white/5 transition">
+                                <h4 class="font-serif text-brand-gold font-semibold">Sencilla</h4>
+                                <p class="text-xs text-brand-light/60 mt-1">1 Cama doble</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="tipo_hab" value="doble" class="peer sr-only" checked>
+                            <div class="p-4 rounded-xl border border-white/10 bg-black/30 peer-checked:border-brand-emerald peer-checked:bg-brand-forest/40 hover:bg-white/5 transition">
+                                <h4 class="font-serif text-brand-gold font-semibold">Doble</h4>
+                                <p class="text-xs text-brand-light/60 mt-1">2 Camas dobles</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="tipo_hab" value="familiar" class="peer sr-only">
+                            <div class="p-4 rounded-xl border border-white/10 bg-black/30 peer-checked:border-brand-emerald peer-checked:bg-brand-forest/40 hover:bg-white/5 transition">
+                                <h4 class="font-serif text-brand-gold font-semibold">Familiar</h4>
+                                <p class="text-xs text-brand-light/60 mt-1">Camas + Camarotes</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="tipo_hab" value="suite" class="peer sr-only">
+                            <div class="p-4 rounded-xl border border-white/10 bg-black/30 peer-checked:border-brand-gold peer-checked:bg-brand-gold/10 hover:bg-white/5 transition">
+                                <h4 class="font-serif text-brand-gold font-semibold">Suite VIP</h4>
+                                <p class="text-xs text-brand-light/60 mt-1">Jacuzzi, Vista premium</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center relative">
+                    <button type="submit" class="w-full md:w-auto px-10 py-4 rounded-full bg-gradient-to-r from-brand-emerald to-brand-forest text-white font-bold text-lg shadow-neon-green hover:shadow-neon-gold hover:from-brand-gold hover:to-yellow-600 transition-all duration-300 transform hover:-translate-y-1">
+                        Confirmar Reserva <i class="fa-solid fa-check-circle ml-2"></i>
+                    </button>
+                    <p class="text-xs text-gray-400 mt-4">* No requiere pago inmediato. Sujeto a validación.</p>
+                    <button type="button" onclick="resetAvailability()" class="absolute bottom-0 right-0 text-[10px] text-gray-700 hover:text-white p-2">Reset Demo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast de Notificaciones -->
+    <div id="toast" class="toast fixed bottom-24 md:bottom-10 left-1/2 transform -translate-x-1/2 z-50 bg-brand-emerald text-white px-6 py-3 rounded-full font-medium shadow-neon-green flex items-center gap-3 hidden pointer-events-none">
+        <i class="fa-solid fa-circle-info"></i>
+        <span id="toast-msg">Mensaje</span>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- JAVASCRIPT: Lógica Central de la Aplicación    -->
+    <!-- ============================================== -->
+    <script>
+        // === 1. LOADER ===
+        window.addEventListener('load', () => {
+            applyConfig(); // Cargar y aplicar configuraciones si existen
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 800); // 800ms mínimo de visibilidad para mostrar el diseño
+        });
+
+        // === 2. ANIMACIONES SCROLL (Intersection Observer) ===
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Back to top button visibility
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            // Mostrar u ocultar botón de volver arriba (desktop)
+            if(window.scrollY > 500) {
+                backToTop.classList.remove('hidden');
+                setTimeout(() => backToTop.classList.remove('opacity-0'), 50);
+            } else {
+                backToTop.classList.add('opacity-0');
+                setTimeout(() => backToTop.classList.add('hidden'), 300);
+            }
+        });
+
+        // === 3. SISTEMA DE RESERVAS (Disponibilidad y Lógica) ===
+        // Estructura inicial solicitada: 1 de cada una
+        const DEFAULT_ROOMS = {
+            sencilla: 1,
+            doble: 1,
+            familiar: 1,
+            suite: 1
+        };
+
+        // Nombres legibles para la UI
+        const ROOM_NAMES = {
+            sencilla: "Sencilla",
+            doble: "Doble",
+            familiar: "Familiar",
+            suite: "Suite VIP"
+        };
+
+        // Inicializar disponibilidad desde LocalStorage o default
+        let availability = JSON.parse(localStorage.getItem('rv_hotel_availability')) || DEFAULT_ROOMS;
+
+        function updateAvailabilityUI() {
+            const panel = document.getElementById('availability-panel');
+            panel.innerHTML = '';
+            
+            for (const [key, value] of Object.entries(availability)) {
+                // Color depending on availability
+                const isAvail = value > 0;
+                const textColor = isAvail ? 'text-brand-emerald' : 'text-red-400';
+                const bgColor = isAvail ? 'bg-brand-emerald/10 border-brand-emerald/30' : 'bg-red-500/10 border-red-500/30';
+                const statusText = isAvail ? 'Disponible' : 'Agotada';
+
+                panel.innerHTML += `
+                    <div class="p-3 rounded-lg border ${bgColor} text-center transition hover:bg-white/5">
+                        <p class="text-xs text-brand-light/60 uppercase tracking-wider">${ROOM_NAMES[key]}</p>
+                        <p class="${textColor} font-bold text-sm mt-1">${statusText}</p>
+                    </div>
+                `;
+
+                // Deshabilitar radio button si está agotada
+                const radioBtn = document.querySelector(`input[name="tipo_hab"][value="${key}"]`);
+                const cardDiv = radioBtn.nextElementSibling;
+                
+                if (!isAvail) {
+                    radioBtn.disabled = true;
+                    cardDiv.classList.add('opacity-50', 'cursor-not-allowed', 'grayscale');
+                    cardDiv.classList.remove('hover:bg-white/5', 'peer-checked:border-brand-emerald', 'peer-checked:border-brand-gold');
+                    // Si estaba seleccionada por defecto, cambiar selección
+                    if (radioBtn.checked) {
+                        radioBtn.checked = false;
+                        const firstAvail = document.querySelector(`input[name="tipo_hab"]:not([disabled])`);
+                        if(firstAvail) firstAvail.checked = true;
+                    }
+                } else {
+                    radioBtn.disabled = false;
+                    cardDiv.classList.remove('opacity-50', 'cursor-not-allowed', 'grayscale');
+                }
+            }
+        }
+
+        // Manejar el envío del formulario
+        document.getElementById('reservaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Recoger datos
+            const selectedType = document.querySelector('input[name="tipo_hab"]:checked');
+            const checkin = document.getElementById('r_checkin').value;
+            const checkout = document.getElementById('r_checkout').value;
+            const nombre = document.getElementById('r_nombre').value;
+            const telefono = document.getElementById('r_telefono').value;
+            const email = document.getElementById('r_email').value;
+            const huespedesElement = document.getElementById('r_huespedes');
+            const huespedes = huespedesElement.options[huespedesElement.selectedIndex].text;
+            
+            // Validaciones básicas
+            if(!selectedType) {
+                showToast('Lo sentimos, no hay habitaciones disponibles.', 'error');
+                return;
+            }
+            if(new Date(checkin) >= new Date(checkout)) {
+                showToast('La fecha de salida debe ser posterior a la de entrada.', 'error');
+                return;
+            }
+
+            const typeVal = selectedType.value;
+
+            // Verificar disponibilidad real antes de confirmar
+            if (availability[typeVal] > 0) {
+                // Restar inventario (Modo local)
+                availability[typeVal] -= 1;
+                // Guardar
+                localStorage.setItem('rv_hotel_availability', JSON.stringify(availability));
+                // Actualizar Interfaz
+                updateAvailabilityUI();
+                
+                // Construir mensaje de WhatsApp
+                const cfg = JSON.parse(localStorage.getItem('rv_hotel_config')) || {};
+                const hotelName = cfg.nombre || "Río Verde";
+                const numeroWhatsApp = cfg.whatsapp || "12233022161"; // Obtener dinámicamente
+
+                const mensaje = `🏨 *Nueva Solicitud de Reserva - Hotel ${hotelName}*\n\n` +
+                                `*Nombre:* ${nombre}\n` +
+                                `*Teléfono:* ${telefono}\n` +
+                                `*Email:* ${email}\n` +
+                                `*Huéspedes:* ${huespedes}\n` +
+                                `*Fecha de Ingreso:* ${checkin}\n` +
+                                `*Fecha de Salida:* ${checkout}\n` +
+                                `*Habitación:* ${ROOM_NAMES[typeVal]}\n\n` +
+                                `Hola, me gustaría confirmar esta reserva y conocer los métodos de pago.`;
+                
+                const whatsappUrl = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+                
+                // Mostrar éxito
+                showToast(`¡Reserva separada! Redirigiendo a WhatsApp...`);
+                
+                // Abrir WhatsApp en una nueva pestaña después de un breve delay
+                setTimeout(() => {
+                    window.open(whatsappUrl, '_blank');
+                }, 1000);
+
+                // Limpiar formulario parcial
+                this.reset();
+                updateAvailabilityUI(); // Re-seleccionar algo válido
+                closeReservaModal(); // Cierra el modal automáticamente
+            } else {
+                showToast(`La habitación ${ROOM_NAMES[typeVal]} se acaba de agotar.`, 'error');
+            }
+        });
+
+        // Función oculta para resetear para pruebas (botón al final del form)
+        window.resetAvailability = function() {
+            availability = { sencilla: 1, doble: 1, familiar: 1, suite: 1 };
+            localStorage.setItem('rv_hotel_availability', JSON.stringify(availability));
+            updateAvailabilityUI();
+            showToast('Disponibilidad reiniciada (Modo Demo)');
+        }
+
+        // === MODAL DE RESERVAS (Lógica) ===
+        const reservaModal = document.getElementById('reservaModal');
+        const reservaModalContent = document.getElementById('reservaModalContent');
+
+        window.openReservaModal = function() {
+            reservaModal.classList.remove('hidden');
+            reservaModal.classList.add('flex');
+            setTimeout(() => {
+                reservaModal.classList.remove('opacity-0');
+                reservaModalContent.classList.remove('scale-95');
+                reservaModalContent.classList.add('scale-100');
+            }, 10);
+            // Evitar que la página de fondo siga haciendo scroll
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeReservaModal = function() {
+            reservaModal.classList.add('opacity-0');
+            reservaModalContent.classList.remove('scale-100');
+            reservaModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                reservaModal.classList.add('hidden');
+                reservaModal.classList.remove('flex');
+            }, 300);
+            // Restaurar scroll de la página
+            document.body.style.overflow = '';
+        }
+
+        // Cerrar modal al hacer click fuera del contenedor de la reserva
+        reservaModal.addEventListener('click', (e) => {
+            if(e.target === reservaModal) closeReservaModal();
+        });
+
+        // Cargar UI al inicio
+        updateAvailabilityUI();
+
+
+        // === MODAL DE GALERÍA (Lógica) ===
+        const galeriaModal = document.getElementById('galeriaModal');
+        const galeriaModalContent = document.getElementById('galeriaModalContent');
+
+        window.openGaleriaModal = function() {
+            galeriaModal.classList.remove('hidden');
+            galeriaModal.classList.add('flex');
+            setTimeout(() => {
+                galeriaModal.classList.remove('opacity-0');
+                galeriaModalContent.classList.remove('scale-95');
+                galeriaModalContent.classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Evitar scroll en el fondo
+        }
+
+        window.closeGaleriaModal = function() {
+            galeriaModal.classList.add('opacity-0');
+            galeriaModalContent.classList.remove('scale-100');
+            galeriaModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                galeriaModal.classList.add('hidden');
+                galeriaModal.classList.remove('flex');
+            }, 300);
+            document.body.style.overflow = '';
+        }
+
+        // Cerrar modal al hacer click fuera
+        galeriaModal.addEventListener('click', (e) => {
+            if(e.target === galeriaModal) closeGaleriaModal();
+        });
+
+
+        // === MODAL DE SERVICIOS (Lógica) ===
+        const serviciosModal = document.getElementById('serviciosModal');
+        const serviciosModalContent = document.getElementById('serviciosModalContent');
+
+        window.openServiciosModal = function() {
+            serviciosModal.classList.remove('hidden');
+            serviciosModal.classList.add('flex');
+            setTimeout(() => {
+                serviciosModal.classList.remove('opacity-0');
+                serviciosModalContent.classList.remove('scale-95');
+                serviciosModalContent.classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Evitar scroll en el fondo
+        }
+
+        window.closeServiciosModal = function() {
+            serviciosModal.classList.add('opacity-0');
+            serviciosModalContent.classList.remove('scale-100');
+            serviciosModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                serviciosModal.classList.add('hidden');
+                serviciosModal.classList.remove('flex');
+            }, 300);
+            document.body.style.overflow = '';
+        }
+
+        // Cerrar modal al hacer click fuera
+        serviciosModal.addEventListener('click', (e) => {
+            if(e.target === serviciosModal) closeServiciosModal();
+        });
+
+
+        // === 4. LIGHTBOX GALERÍA ===
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCap = document.getElementById('lightbox-caption');
+
+        window.openLightbox = function(src, caption) {
+            lightboxImg.src = src;
+            lightboxCap.textContent = caption;
+            lightbox.classList.remove('hidden');
+            // Timeout para permitir que display:flex aplique antes de animar opacidad
+            setTimeout(() => {
+                lightbox.classList.remove('opacity-0');
+                lightboxImg.classList.remove('scale-95');
+                lightboxImg.classList.add('scale-100');
+            }, 10);
+        }
+
+        window.closeLightbox = function() {
+            lightbox.classList.add('opacity-0');
+            lightboxImg.classList.remove('scale-100');
+            lightboxImg.classList.add('scale-95');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                lightboxImg.src = '';
+            }, 300);
+        }
+
+        // Cerrar al hacer click fuera
+        lightbox.addEventListener('click', (e) => {
+            if(e.target === lightbox) closeLightbox();
+        });
+
+
+        // === 5. EXTRAS PREMIUM (QR, Share, VCF, Copy) ===
+        
+        // Generar QR de la URL actual (o una de prueba si estamos en file://)
+        const currentUrl = window.location.href.startsWith('file') ? 'https://www.hotelrioverde.com' : window.location.href;
+        const qrcode = new QRCode(document.getElementById("qrcode"), {
+            text: currentUrl,
+            width: 150,
+            height: 150,
+            colorDark : "#051209",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+
+        window.downloadQR = function() {
+            const qrCanvas = document.querySelector('#qrcode canvas');
+            if(qrCanvas) {
+                const a = document.createElement('a');
+                a.href = qrCanvas.toDataURL("image/png");
+                a.download = "QR_Hotel_Rio_Verde.png";
+                a.click();
+            }
+        }
+
+        window.shareCard = async function() {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Hotel Río Verde',
+                        text: 'Tu descanso en medio de la naturaleza. Conoce nuestra tarjeta digital.',
+                        url: currentUrl,
+                    });
+                } catch (err) {
+                    console.log('Error al compartir', err);
+                }
+            } else {
+                copyLink();
+            }
+        }
+
+        window.copyLink = function() {
+            navigator.clipboard.writeText(currentUrl).then(() => {
+                const btnText = document.getElementById('copyText');
+                const oldText = btnText.innerText;
+                btnText.innerText = "¡Enlace Copiado!";
+                showToast("Enlace copiado al portapapeles");
+                setTimeout(() => btnText.innerText = oldText, 3000);
+            });
+        }
+
+        window.saveContact = function() {
+            // Extraer datos configurados dinámicamente
+            const cfg = JSON.parse(localStorage.getItem('rv_hotel_config')) || {};
+            const hotelName = cfg.nombre ? `Hotel ${cfg.nombre}` : "Hotel Río Verde";
+            const hotelWa = cfg.whatsapp ? `+${cfg.whatsapp}` : "+12233022161";
+            const hotelSlogan = cfg.eslogan || "Tu descanso en medio de la naturaleza.";
+
+            // Generar archivo VCard
+            const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:${hotelName}
+ORG:${hotelName}
+TEL;TYPE=WORK,VOICE:${hotelWa}
+TEL;TYPE=CELL,VOICE:${hotelWa}
+EMAIL;TYPE=WORK:reservas@hotelrioverde.com
+URL:${currentUrl}
+NOTE:${hotelSlogan}
+END:VCARD`;
+
+            const blob = new Blob([vcard], { type: 'text/vcard' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'hotel_rio_verde.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Contacto descargado.");
+        }
+
+        // === 6. TOAST NOTIFICATIONS ===
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-msg');
+            const icon = toast.querySelector('i');
+            
+            msgEl.textContent = message;
+            
+            if(type === 'error') {
+                toast.classList.remove('bg-brand-emerald', 'shadow-neon-green');
+                toast.classList.add('bg-red-600', 'shadow-[0_0_15px_rgba(220,38,38,0.5)]');
+                icon.className = 'fa-solid fa-triangle-exclamation';
+            } else {
+                toast.classList.add('bg-brand-emerald', 'shadow-neon-green');
+                toast.classList.remove('bg-red-600', 'shadow-[0_0_15px_rgba(220,38,38,0.5)]');
+                icon.className = 'fa-solid fa-circle-check';
+            }
+
+            toast.classList.remove('hidden');
+            // Animar entrada
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // Ocultar después de 4s
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.classList.add('hidden'), 400);
+            }, 4000);
+        }
+
+        // Configurar fechas mínimas en inputs
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('r_checkin').setAttribute('min', today);
+        document.getElementById('r_checkout').setAttribute('min', today);
+
+        // === 7. SISTEMA DE PANEL DE CONTROL ===
+        const authModal = document.getElementById('authModal');
+        const authModalContent = document.getElementById('authModalContent');
+        const adminModal = document.getElementById('adminModal');
+        const adminModalContent = document.getElementById('adminModalContent');
+        const ADMIN_PIN = "1234"; // Contraseña de Seguridad
+
+        window.openAuthModal = function() {
+            document.getElementById('adminPin').value = '';
+            authModal.classList.remove('hidden');
+            authModal.classList.add('flex');
+            setTimeout(() => {
+                authModal.classList.remove('opacity-0');
+                authModalContent.classList.remove('scale-95');
+                authModalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        window.closeAuthModal = function() {
+            authModal.classList.add('opacity-0');
+            authModalContent.classList.remove('scale-100');
+            authModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                authModal.classList.add('hidden');
+                authModal.classList.remove('flex');
+            }, 300);
+        }
+
+        window.verifyPin = function() {
+            const pin = document.getElementById('adminPin').value;
+            if(pin === ADMIN_PIN) {
+                closeAuthModal();
+                setTimeout(() => openAdminModal(), 350); // Abre el panel de control después
+            } else {
+                showToast("PIN de seguridad incorrecto", "error");
+            }
+        }
+
+        window.openAdminModal = function() {
+            // Rellenar formulario con los datos actuales
+            const cfg = JSON.parse(localStorage.getItem('rv_hotel_config')) || {};
+            document.getElementById('cfg_nombre').value = cfg.nombre || "Río Verde";
+            document.getElementById('cfg_eslogan').value = cfg.eslogan || "Tu descanso en medio de la naturaleza";
+            document.getElementById('cfg_whatsapp').value = cfg.whatsapp || "12233022161";
+            document.getElementById('cfg_logo').value = cfg.logo || "https://i.postimg.cc/BbsWbjpv/file-000000006e00720e952f7e5e376737d2.png";
+            document.getElementById('cfg_hero').value = cfg.hero || "https://i.postimg.cc/N0jCNWfw/FB-IMG-1780254404869.jpg";
+
+            adminModal.classList.remove('hidden');
+            adminModal.classList.add('flex');
+            setTimeout(() => {
+                adminModal.classList.remove('opacity-0');
+                adminModalContent.classList.remove('scale-95');
+                adminModalContent.classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeAdminModal = function() {
+            adminModal.classList.add('opacity-0');
+            adminModalContent.classList.remove('scale-100');
+            adminModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                adminModal.classList.add('hidden');
+                adminModal.classList.remove('flex');
+            }, 300);
+            document.body.style.overflow = '';
+        }
+
+        // Aplicar configuraciones guardadas en la página (Magia Pura)
+        function applyConfig() {
+            const cfg = JSON.parse(localStorage.getItem('rv_hotel_config'));
+            if(cfg) {
+                // Nombres
+                if(cfg.nombre) {
+                    const el1 = document.getElementById('el_hotel_name1');
+                    const el2 = document.getElementById('el_hotel_name2');
+                    if(el1) el1.innerHTML = `Hotel <span class="text-gradient">${cfg.nombre}</span>`;
+                    if(el2) el2.innerText = `Hotel ${cfg.nombre}`;
+                }
+                // Eslogan
+                if(cfg.eslogan) {
+                    const elS = document.getElementById('el_slogan');
+                    if(elS) elS.innerText = `"${cfg.eslogan}"`;
+                }
+                // Enlaces WhatsApp y Teléfono
+                if(cfg.whatsapp) {
+                    document.querySelectorAll('.link-wa').forEach(el => el.href = `https://wa.me/${cfg.whatsapp}`);
+                    document.querySelectorAll('.link-tel').forEach(el => el.href = `tel:+${cfg.whatsapp}`);
+                }
+                // Logo
+                if(cfg.logo) {
+                    const l1 = document.getElementById('el_logo1');
+                    const l2 = document.getElementById('el_logo2');
+                    if(l1) l1.src = cfg.logo;
+                    if(l2) l2.src = cfg.logo;
+                }
+                // Fondo (con el gradiente aclarado también aquí)
+                if(cfg.hero) {
+                    document.body.style.backgroundImage = `linear-gradient(to bottom, rgba(5,18,9,0.2), rgba(5,18,9,0.6)), url('${cfg.hero}')`;
+                }
+            }
+        }
+
+        // Guardar la configuración desde el panel de control
+        document.getElementById('adminForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newCfg = {
+                nombre: document.getElementById('cfg_nombre').value,
+                eslogan: document.getElementById('cfg_eslogan').value,
+                whatsapp: document.getElementById('cfg_whatsapp').value.replace(/\D/g,''), // Asegurar que solo hay números
+                logo: document.getElementById('cfg_logo').value,
+                hero: document.getElementById('cfg_hero').value
+            };
+            localStorage.setItem('rv_hotel_config', JSON.stringify(newCfg));
+            applyConfig(); // Aplicar cambios al instante
+            closeAdminModal();
+            showToast("¡Tarjeta actualizada exitosamente!");
+        });
+
+        // Restaurar a la configuración de fábrica
+        window.resetConfig = function() {
+            localStorage.removeItem('rv_hotel_config');
+            location.reload(); // Recarga la página para deshacer todos los cambios
+        }
+
+        // === 8. EFECTO 3D (GIROSCOPIO DEL CELULAR Y MOUSE) ===
+        const handle3D = (x, y) => {
+            document.documentElement.style.setProperty('--tilt-x', `${x}deg`);
+            document.documentElement.style.setProperty('--tilt-y', `${y}deg`);
+        };
+
+        // 8.1. Efecto para Computadoras (Movimiento del mouse)
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20; 
+            const y = -(e.clientY / window.innerHeight - 0.5) * 20;
+            handle3D(x, y);
+        });
+
+        // 8.2. Efecto para Celulares (Inclinación del dispositivo)
+        const handleOrientation = (e) => {
+            if (!e.gamma || !e.beta) return;
+            let x = e.gamma; // Izquierda a Derecha [-90, 90]
+            let y = e.beta - 45; // Adelante a Atrás (45deg es el ángulo en el que normalmente sostienes el celular)
+
+            // Limitar ángulos extremos
+            x = Math.max(-45, Math.min(45, x));
+            y = Math.max(-45, Math.min(45, y));
+
+            // Suavizar la rotación aplicándola a las variables de CSS
+            handle3D(x / 2.5, -y / 2.5); 
+        };
+
+        // iPhone/iOS 13+ requieren permiso expreso por toque para leer el giroscopio
+        let orientPermission = false;
+        document.body.addEventListener('touchstart', () => {
+            if (!orientPermission && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                DeviceOrientationEvent.requestPermission().then(state => {
+                    if (state === 'granted') window.addEventListener('deviceorientation', handleOrientation);
+                }).catch(console.error);
+                orientPermission = true;
+            }
+        }, { once: true });
+
+        // Activación directa en teléfonos Android (no requieren pedir permiso por botón)
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+            window.addEventListener('deviceorientation', handleOrientation);
+        }
+
+    </script>
+</body>
+</html>
